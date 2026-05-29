@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Nutri-X</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<div id="modalEditar" class="modal">
+
+    <div class="modal-contenido">
+
+        <span id="cerrarModal">&times;</span>
+
+        <h2>Editar Consulta</h2>
+
+        <textarea
+        id="editarEvolucion"
+        placeholder="Evolución">
+        </textarea>
+
+        <textarea
+        id="editarPlan"
+        placeholder="Plan Alimenticio">
+        </textarea>
+
+        <button id="guardarEdicion">
+
+            Guardar Cambios
+
+        </button>
+
+    </div>
+
+</div>
+<body>
+
+    <header>
+
+        <h1 id="usuario"></h1>
+
+        <div class="acciones-header">
+
+            <button id="btnLimpiar">
+                🗑️ Limpiar Datos
+            </button>
+
+            <button onclick="cerrarSesion()">
+                🚪 Cerrar Sesión
+            </button>
+
+        </div>
+
+    </header>
+
+    <div class="contenedor">
+
+        <!-- REGISTRO DE PACIENTES -->
+
+        <div class="card">
+
+            <h2>Registrar Paciente</h2>
+
+            <input
+            type="text"
+            id="nombrePaciente"
+            placeholder="Nombre">
+
+            <input
+            type="number"
+            id="edadPaciente"
+            placeholder="Edad">
+
+            <input
+            type="number"
+            id="pesoPaciente"
+            placeholder="Peso (kg)">
+
+            <input
+            type="number"
+            step="0.01"
+            id="alturaPaciente"
+            placeholder="Altura (m)">
+
+            <button id="btnPaciente">
+                Guardar Paciente
+            </button>
+
+        </div>
+
+        <!-- CONSULTAS -->
+
+        <div class="card">
+
+            <h2>Nueva Consulta</h2>
+
+            <select id="listaPacientes"></select>
+
+            <textarea
+            id="evolucion"
+            placeholder="Evolución"></textarea>
+
+            <textarea
+            id="plan"
+            placeholder="Plan Alimenticio"></textarea>
+
+            <button id="btnConsulta">
+                Guardar Consulta
+            </button>
+
+        </div>
+
+        <!-- CITAS -->
+
+        <div class="card">
+
+            <h2>Agendar Cita</h2>
+
+            <select id="pacienteCita"></select>
+
+            <input
+            type="date"
+            id="fechaCita">
+
+            <input
+            type="time"
+            id="horaCita">
+
+            <textarea
+            id="motivoCita"
+            placeholder="Motivo de la cita"></textarea>
+
+            <button id="btnCita">
+                Agendar Cita
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="historial">
+
+        <h2>Pacientes Registrados</h2>
+
+        <div id="listaDatosPacientes"></div>
+
+        <h2>Historial Clínico</h2>
+
+        <div id="resultadoHistorial"></div>
+
+        <h2>Citas Programadas</h2>
+
+        <div id="listaCitas"></div>
+
+    </div>
+
+    <script type="module" src="js/ui.js"></script>
+
+    <div class="card">
+
+    <h2>Estadísticas</h2>
+
+    <p id="totalPacientes"></p>
+
+    <p id="totalConsultas"></p>
+
+    <p id="totalCitas"></p>
+
+</div>
+
+</body>
+</html>
